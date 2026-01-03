@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دولة التاريخ - مستر محمد أحمد | منصة تعليمية مصرية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --success-color: #27ae60;
+            --dark-color: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--secondary-color);
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .contact-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-header a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Features Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* Educational Levels */
+        .levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .level-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .level-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .level-header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .level-header h3 {
+            font-size: 1.5rem;
+        }
+        
+        .level-content {
+            padding: 20px;
+        }
+        
+        .level-content ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .level-content li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .level-content li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Products Section */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 180px;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--secondary-color);
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        
+        .price-old {
+            font-size: 1rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        /* Manual Subscription Section */
+        .manual-subscription {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            text-align: center;
+        }
+        
+        .subscription-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .step {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Contact Methods */
+        .contact-methods {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            text-align: center;
+        }
+        
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .contact-card {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .contact-card a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        /* Price List */
+        .price-list {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--light-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .contact-header {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .manual-subscription, .contact-methods {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .feature-card, .product-card, .level-card, .contact-card, .step {
+                padding: 20px;
+            }
+            
+            .price-list {
+                padding: 15px;
+            }
+            
+            th, td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <h1>دولة <span>التاريخ</span></h1>
+            </div>
+            
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#levels">المراحل التعليمية</a></li>
+                    <li><a href="#prices">قائمة الأسعار</a></li>
+                    <li><a href="#subscription">كيفية الاشتراك</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            
+            <div class="contact-header">
+                <a href="tel:01001234567">
+                    <i class="fas fa-phone"></i>
+                    0100 123 4567
+                </a>
+                <a href="https://wa.me/201001234567" target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    واتساب
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>منصة دولة التاريخ التعليمية</h2>
+            <p>مع <strong>مستر محمد أحمد</strong> - أفضل شرح للمناهج المصرية بأسعار مناسبة للجميع. فيديوهات تعليمية وملفات PDF لجميع المراحل الدراسية.</p>
+            <div class="hero-buttons">
+                <a href="#subscription" class="btn btn-accent">كيفية الاشتراك يدوياً</a>
+                <a href="#prices" class="btn btn-success">عرض قائمة الأسعار</a>
+                <a href="https://wa.me/201001234567" target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    تواصل معنا على واتساب
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container">
+        <h2 class="section-title">لماذا منصة دولة التاريخ؟</h2>
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>شرح مبسط وشامل</h3>
+                <p>شرح مستر محمد أحمد المعروف بأسلوبه السهل والمبسط الذي يساعد الطلاب على الفهم الجيد</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-file-pdf"></i>
+                <h3>ملفات PDF شاملة</h3>
+                <p>ملخصات، أسئلة، اختبارات، ومراجعات نهائية لكل المناهج الدراسية</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-money-bill-alt"></i>
+                <h3>أسعار تنافسية</h3>
+                <p>أرخص سعر اشتراك شهري مقارنة بجميع المنصات التعليمية في مصر</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Levels -->
+    <section class="container" id="levels">
+        <h2 class="section-title">المراحل التعليمية المتاحة</h2>
+        <div class="levels">
+            <div class="level-card">
+                <div class="level-header">
+                    <h3>المرحلة الابتدائية</h3>
+                </div>
+                <div class="level-content">
+                    <ul>
+                        <li>الصف الرابع الابتدائي</li>
+                        <li>الصف الخامس الابتدائي</li>
+                        <li>الصف السادس الابتدائي</li>
+                    </ul>
+                    <p style="text-align: center; color: #666; margin: 15px 0;">تاريخ - جغرافيا - دراسات اجتماعية</p>
+                </div>
+            </div>
+            
+            <div class="level-card">
+                <div class="level-header">
+                    <h3>المرحلة الإعدادية</h3>
+                </div>
+                <div class="level-content">
+                    <ul>
+                        <li>الصف الأول الإعدادي</li>
+                        <li>الصف الثاني الإعدادي</li>
+                        <li>الصف الثالث الإعدادي</li>
+                    </ul>
+                    <p style="text-align: center; color: #666; margin: 15px 0;">تاريخ - جغرافيا - دراسات اجتماعية</p>
+                </div>
+            </div>
+            
+            <div class="level-card">
+                <div class="level-header">
+                    <h3>المرحلة الثانوية</h3>
+                </div>
+                <div class="level-content">
+                    <ul>
+                        <li>الصف الأول الثانوي</li>
+                        <li>الصف الثاني الثانوي</li>
+                        <li>الصف الثالث الثانوي</li>
+                    </ul>
+                    <p style="text-align: center; color: #666; margin: 15px 0;">تاريخ - جغرافيا - فلسفة - علم نفس - اجتماع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price List -->
+    <section class="container" id="prices">
+        <h2 class="section-title">قائمة الأسعار</h2>
+        <div class="price-list">
+            <p style="text-align: center; margin-bottom: 20px; font-size: 1.1rem;">اختر الاشتراك المناسب لك وتواصل معنا لتفعيله يدوياً</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>المرحلة الدراسية</th>
+                        <th>الاشتراك الشهري</th>
+                        <th>الاشتراك الفصلي (3 شهور)</th>
+                        <th>المنهج كامل (سنة دراسية)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>الابتدائية</strong> (صف 4، 5، 6)</td>
+                        <td>
+                            <span class="price">50 ج.م</span>
+                        </td>
+                        <td>
+                            <span class="price">120 ج.م</span>
+                            <span class="price-old">150 ج.م</span>
+                        </td>
+                        <td>
+                            <span class="price">300 ج.م</span>
+                            <span class="price-old">350 ج.م</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>الإعدادية</strong> (صف 1، 2، 3 إعدادي)</td>
+                        <td>
+                            <span class="price">70 ج.م</span>
+                        </td>
+                        <td>
+                            <span class="price">180 ج.م</span>
+                            <span class="price-old">210 ج.م</span>
+                        </td>
+                        <td>
+                            <span class="price">500 ج.م</span>
+                            <span class="price-old">550 ج.م</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>الثانوية</strong> (صف 1، 2، 3 ثانوي)</td>
+                        <td>
+                            <span class="price">100 ج.م</span>
+                        </td>
+                        <td>
+                            <span class="price">250 ج.م</span>
+                            <span class="price-old">300 ج.م</span>
+                        </td>
+                        <td>
+                            <span class="price">800 ج.م</span>
+                            <span class="price-old">900 ج.م</span>
+                        </td>
+                    </tr>
+                    <tr style="background-color: #f0f7ff;">
+                        <td><strong>باقة جميع المراحل</strong></td>
+                        <td>
+                            <span class="price">150 ج.م</span>
+                        </td>
+                        <td>
+                            <span class="price">400 ج.م</span>
+                            <span class="price-old">450 ج.م</span>
+                        </td>
+                        <td>
+                            <span class="price">1200 ج.م</span>
+                            <span class="price-old">1400 ج.م</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #f9f9f9; border-radius: 8px;">
+                <h3 style="color: var(--accent-color); margin-bottom: 10px;">خصم خاص للطلبة</h3>
+                <p>خصم إضافي 10% للطلبة من نفس الأسرة - خصم 15% للمجموعات (3 طلاب أو أكثر)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manual Subscription Section -->
+    <section class="container" id="subscription">
+        <h2 class="section-title">كيفية الاشتراك يدوياً</h2>
+        <div class="manual-subscription">
+            <p>نظام الاشتراك لدينا يدوي لتوفير أفضل متابعة شخصية لكل طالب. اتبع الخطوات التالية:</p>
+            
+            <div class="subscription-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>اختر الاشتراك المناسب</h3>
+                    <p>اختر المرحلة الدراسية ونوع الاشتراك (شهري - فصلي - سنوي) من قائمة الأسعار أعلاه</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>تواصل معنا</h3>
+                    <p>اتصل بنا أو راسلنا على واتساب لمعرفة التفاصيل وإرسال بيانات الطالب</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>الدفع يدوياً</h3>
+                    <p>قم بالدفع عبر فودافون كاش أو أي طريقة دفع أخرى نتفق عليها</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>تفعيل الاشتراك</h3>
+                    <p>سنقوم بتفعيل اشتراكك وإرسال البيانات خلال 24 ساعة كحد أقصى</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 20px; background-color: #e8f4fd; border-radius: 10px;">
+                <h3 style="color: var(--secondary-color); margin-bottom: 15px;">مميزات النظام اليدوي</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; text-align: right;">
+                    <div><i class="fas fa-check-circle" style="color: var(--success-color);"></i> متابعة شخصية لكل طالب</div>
+                    <div><i class="fas fa-check-circle" style="color: var(--success-color);"></i> مرونة في اختيار المادة والمنهج</div>
+                    <div><i class="fas fa-check-circle" style="color: var(--success-color);"></i> إمكانية تجربة مجانية</div>
+                    <div><i class="fas fa-check-circle" style="color: var(--success-color);"></i> دعم فني مباشر</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section class="container" id="contact">
+        <h2 class="section-title">اتصل بنا للاشتراك</h2>
+        <div class="contact-methods">
+            <p>تواصل معنا مباشرة للاستفسار أو الاشتراك في المنصة التعليمية</p>
+            
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>الاتصال المباشر</h3>
+                    <p>مستر محمد أحمد</p>
+                    <a href="tel:01001234567">0100 123 4567</a>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>واتساب</h3>
+                    <p>للاستفسار والاشتراك</p>
+                    <a href="https://wa.me/201001234567" target="_blank">اضغط للتواصل</a>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>للشكاوى والاقتراحات</p>
+                    <a href="mailto:info@dawletaltarekh.com">info@dawletaltarekh.com</a>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>ساعات العمل</h3>
+                    <p>يومياً من 9 صباحاً</p>
+                    <p>حتى 10 مساءً</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 20px; background-color: #fff3cd; border-radius: 10px; border-right: 5px solid #ffc107;">
+                <h3 style="color: #856404; margin-bottom: 10px;">معلومات الدفع</h3>
+                <p style="margin-bottom: 10px;"><strong>فودافون كاش:</strong> 0100 123 4567 (مستر محمد أحمد)</p>
+                <p><strong>ملاحظة:</strong> يرجى إرسال إشعار الدفع على واتساب بعد التحويل لتسريع عملية التفعيل</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Products -->
+    <section class="container">
+        <h2 class="section-title">عينة من المحتوى التعليمي</h2>
+        <div class="products">
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="product-content">
+                    <h3>فيديو شرح مجاني</h3>
+                    <p>عينة من فيديوهات الشرح - درس "الحضارة المصرية القديمة" للصف الأول الإعدادي</p>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <a href="#" class="btn btn-outline" style="width: 100%;">
+                            <i class="fas fa-play-circle"></i>
+                            شاهد عينة مجانية
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <div class="product-content">
+                    <h3>ملف PDF مجاني</h3>
+                    <p>ملخص منهج الجغرافيا - الصف الخامس الابتدائي - الترم الأول</p>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <a href="#" class="btn btn-outline" style="width: 100%;">
+                            <i class="fas fa-download"></i>
+                            تحميل عينة مجانية
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <div class="product-content">
+                    <h3>أسئلة مجانية</h3>
+                    <p>بنك أسئلة وتدريبات على منهج التاريخ - الصف الثاني الثانوي</p>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <a href="#contact" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-envelope"></i>
+                            اطلب عينة مجانية
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>منصة دولة التاريخ</h3>
+                    <p>أرخص منصة تعليمية في مصر تقدم فيديوهات وملفات PDF لجميع مراحل التعليم المصري تحت إشراف مستر محمد أحمد.</p>
+                    <p style="margin-top: 15px;">
+                        <i class="fas fa-map-marker-alt" style="margin-left: 10px;"></i>
+                        مصر - جميع المحافظات
+                    </p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#levels">المراحل التعليمية</a></li>
+                        <li><a href="#prices">قائمة الأسعار</a></li>
+                        <li><a href="#subscription">كيفية الاشتراك</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>معلومات الاتصال</h3>
+                    <ul>
+                        <li><i class="fas fa-phone" style="margin-left: 10px;"></i> 0100 123 4567</li>
+                        <li><i class="fab fa-whatsapp" style="margin-left: 10px;"></i> واتساب: 0100 123 4567</li>
+                        <li><i class="fas fa-envelope" style="margin-left: 10px;"></i> info@dawletaltarekh.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 دولة التاريخ - مستر محمد أحمد | أرخص منصة تعليمية في مصر</p>
+                <p style="margin-top: 10px;">تم التصميم بنظام الاشتراك اليدوي لتوفير أفضل خدمة شخصية للطلاب</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mainNav = document.getElementById('mainNav');
+        
+        // Toggle mobile menu
+        mobileMenu.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Simple form for free sample request
+        const sampleLinks = document.querySelectorAll('a[href="#contact"]');
+        sampleLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (link.textContent.includes('عينة مجانية')) {
+                    e.preventDefault();
+                    const confirmed = confirm('هل تريد طلب عينة مجانية من المحتوى التعليم
